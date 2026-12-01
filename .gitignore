@@ -2,3 +2,6 @@ _raw/
 _tools/
 *.log
 _build/
+.vercel/
+.vercel
+.env*

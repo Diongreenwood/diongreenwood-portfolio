@@ -1,0 +1,5 @@
+_raw/
+_tools/
+_build/
+*.log
+.git/
