@@ -7,8 +7,8 @@
     ['odyssea', 'Odyssea'],
     ['formats', 'Formats'],
     ['photography', 'Photography'],
-    ['results', 'Results'],
     ['press', 'Press'],
+    ['results', 'Results'],
     ['about', 'About'],
   ];
 
@@ -168,7 +168,7 @@
     box.addEventListener('touchstart', warm, { once: true, passive: true });
     box.querySelector('.facade').addEventListener('click', () => {
       const id = box.dataset.yt;
-      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="YouTube video player" ` +
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="${box.dataset.title || 'YouTube video player'}" ` +
         'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
         'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     });

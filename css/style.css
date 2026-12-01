@@ -690,28 +690,6 @@ section[id]{scroll-margin-top:72px}
 /* phones row (3 up) */
 .phones-row.three{grid-template-columns:repeat(3,1fr);max-width:1000px;margin:0 auto}
 
-/* campaign posters pasted on a wall */
-.street-wall{position:relative;border-radius:10px;overflow:hidden;padding:clamp(34px,5vw,84px) clamp(18px,3.4vw,60px) clamp(34px,5vw,74px);
-  background:
-    radial-gradient(120% 70% at 50% 0%,rgba(255,206,150,.16),transparent 62%),
-    radial-gradient(140% 100% at 50% 110%,rgba(0,0,0,.6),transparent 58%),
-    url("../assets/img/brick.svg") 0 0/300px 150px,
-    #3a2a26;
-  box-shadow:inset 0 0 140px rgba(0,0,0,.65),0 30px 70px rgba(0,0,0,.25)}
-.street-wall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 20%,transparent 80%,rgba(0,0,0,.28))}
-.wall-row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,48px);align-items:start;padding-bottom:30px}
-.pp{position:relative;transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.pp:hover{transform:translateY(calc(var(--y,0px) - 8px)) rotate(0deg) scale(1.03);z-index:6}
-.pp .paper{position:relative;background:#e9e4d8;box-shadow:0 1px 2px rgba(0,0,0,.55),0 10px 18px rgba(0,0,0,.4),0 26px 40px rgba(0,0,0,.35);cursor:zoom-in}
-.pp .paper img{display:block;width:100%;height:auto}
-.pp .paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.2),transparent 28%,rgba(0,0,0,.14) 58%,transparent 74%,rgba(255,255,255,.1)),repeating-linear-gradient(95deg,transparent 0 46px,rgba(0,0,0,.035) 46px 48px);mix-blend-mode:soft-light}
-.tape{position:absolute;z-index:4;width:76px;height:24px;background:rgba(238,228,190,.82);box-shadow:0 1px 3px rgba(0,0,0,.4);backdrop-filter:blur(1px)}
-.tape.t-l{left:-24px;top:-6px;transform:rotate(-38deg)}
-.tape.t-r{right:-24px;top:-6px;transform:rotate(38deg)}
-.pp figcaption{position:relative;z-index:3;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-.pp figcaption span{background:#efe9db;color:#111;font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;transform:rotate(-1.2deg);box-shadow:0 2px 6px rgba(0,0,0,.4)}
-.pp figcaption em{font-style:normal;background:rgba(0,0,0,.55);padding:5px 9px;color:#f1e7da;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-
 /* about intro + CV preview */
 .about-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,90px);align-items:start;margin-bottom:clamp(44px,6vw,96px)}
 .about-intro .lead{max-width:22ch;font-size:clamp(25px,2.9vw,44px);letter-spacing:-.045em;line-height:1.06;font-weight:600}
@@ -759,11 +737,6 @@ section[id]{scroll-margin-top:72px}
   .clips-row,.phones-row.three{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:none}
   .clips-row::-webkit-scrollbar,.phones-row.three::-webkit-scrollbar{display:none}
   .clips-row>*,.phones-row.three>*{flex:0 0 58%;max-width:260px;scroll-snap-align:center;margin-top:0!important}
-  .wall-row{grid-template-columns:repeat(2,1fr);gap:26px 18px}
-  .pp{--y:0px!important}
-  .pp:nth-child(even){margin-top:26px}
-  .tape{width:56px;height:18px}
-  .tape.t-l{left:-16px}.tape.t-r{right:-16px}
   .res-grid{border-top-width:1px}
 }
 @media(max-width:600px){
@@ -777,9 +750,36 @@ section[id]{scroll-margin-top:72px}
   .hero .intro .btns .btn{flex:1 1 auto;justify-content:center}
   .socials.big .soc{width:56px;height:56px}
   .photo-wall{columns:2 140px;column-gap:4px}
-  .street-wall{padding-left:16px;padding-right:16px}
   .cv-card{gap:16px}
   .contact-list.big a{flex-direction:column;gap:2px;align-items:flex-start}
   .contact-list.big a span:first-child{min-width:0}
   .foot-row{gap:14px 24px}
+}
+
+/* =========================================================
+   v5 - hero: large portraits with complementary content tiles
+   ========================================================= */
+@media(min-width:1001px){
+  .hero-stage{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.38fr);grid-template-areas:". visual" "title visual" "intro visual" ". visual";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,3.4vw,64px);height:auto;padding:clamp(28px,3.4vw,52px) var(--pad) clamp(44px,5vw,80px)}
+  .hero h1{grid-area:title;position:static;font-size:clamp(56px,7.8vw,140px);padding:0;margin:0;pointer-events:auto}
+  .hero h1 .l2{margin-left:clamp(10px,2.4vw,40px)}
+  .hero .intro{grid-area:intro;position:static;width:auto;max-width:560px;align-self:start;padding-top:36px}
+  .hero .collage{grid-area:visual;display:block;position:relative;aspect-ratio:1/.97}
+
+  /* the two portraits are the stars */
+  .hero .collage .c.p-c.duo{display:contents}
+  .hero .collage .c.p-c.duo img{position:absolute;height:auto;object-fit:cover;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.75);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .hero .collage .c.p-c.duo img.d1{left:0;top:0;width:47%;aspect-ratio:2/3;transform:rotate(-1.2deg);z-index:2}
+  .hero .collage .c.p-c.duo img.d2{left:50%;top:3.5%;width:50%;aspect-ratio:3/4;transform:rotate(1.2deg);z-index:2}
+  .hero .collage .c.p-c.duo img:hover{transform:scale(1.02) rotate(0deg)}
+
+  /* content examples hang off the portraits' lower edge */
+  .hero .collage .c.p-a,.hero .collage .c.p-b,.hero .collage .c.p-d,.hero .collage .c.p-e{position:absolute;right:auto;bottom:auto;z-index:5}
+  .hero .collage .c.p-a{left:1.5%;top:66%;width:21%;transform:rotate(-3deg)}
+  .hero .collage .c.p-b{left:25.5%;top:69%;width:21%;transform:rotate(2deg)}
+  .hero .collage .c.p-e{left:53%;top:67%;width:16.5%;transform:rotate(-2deg)}
+  .hero .collage .c.p-d{left:77%;top:70%;width:21%;transform:rotate(3deg)}
+}
+@media(max-width:1000px){
+  .hero .c.p-c.duo{width:min(84vw,560px)!important}
 }
